@@ -23,6 +23,7 @@
         --max-width: 1160px;
         --header-height: 86px;
         --mobile-header-offset: 0px;
+        --scroll-offset: var(--header-height);
       }
 
       * {
@@ -79,6 +80,11 @@
       :focus-visible {
         outline: 3px solid var(--accent-strong);
         outline-offset: 4px;
+      }
+
+      main :focus-visible,
+      .site-footer :focus-visible {
+        scroll-margin-block: calc(var(--scroll-offset) + 0.75rem) 0.75rem;
       }
 
       .site-header.is-hidden:focus-within {
@@ -306,7 +312,7 @@
 
       .hero-layout {
         z-index: 1;
-        grid-template-columns: minmax(0, 1.16fr) minmax(300px, 0.84fr);
+        grid-template-columns: minmax(0, 1.16fr) minmax(min-content, 0.84fr);
         align-items: center;
         gap: 2rem;
       }
@@ -532,7 +538,7 @@
 
       .network-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-columns: 1fr auto 1fr;
         gap: 1rem;
         align-items: center;
       }
@@ -705,6 +711,7 @@
 
       .section {
         padding: 4.5rem 0;
+        scroll-margin-top: var(--scroll-offset);
       }
 
       .section + .section,
@@ -1047,15 +1054,20 @@
         to { transform: translate(-50%, -50%) rotate(360deg); }
       }
 
+      @media (max-width: 920px), (max-width: 48rem) {
+        .hero-layout { grid-template-columns: 1fr; }
+      }
+
       @media (max-width: 920px) {
-        .site-header {
+        :root { --scroll-offset: var(--mobile-header-offset); }
+        .site-header { position: static; }
+        .js .site-header {
           position: fixed;
           left: 0;
           right: 0;
         }
         main { padding-top: var(--mobile-header-offset); }
         .nav,
-        .hero-layout,
         .section-grid,
         .section-heading,
         .focus-layout,
@@ -1103,7 +1115,7 @@
       }
     </style>
   </head>
-  <body>
+  <body id="top">
     <svg class="icon-sprite" aria-hidden="true" focusable="false">
       <symbol id="icon-user" viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="3.25"></circle>
@@ -1168,7 +1180,7 @@
       </div>
     </header>
 
-    <main id="top">
+    <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-backdrop" aria-hidden="true">
           <div class="hero-glow one"></div>
@@ -1450,7 +1462,7 @@
                 </span>
                 <span class="detail-label-text" data-i18n="contactEmailLabel">Email</span>
               </span>
-              <strong>petr.teply25@gmail.com</strong>
+              <strong><a href="mailto:petr.teply25@gmail.com">petr.teply25@gmail.com</a></strong>
             </div>
             <div class="detail-row">
               <span class="detail-label">
@@ -1506,7 +1518,7 @@
       const revealNodes = document.querySelectorAll(".reveal");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      if (reduceMotion) {
+      if (reduceMotion || typeof IntersectionObserver !== "function") {
         revealNodes.forEach((node) => node.classList.add("is-visible"));
       } else {
         const observer = new IntersectionObserver(
@@ -1559,6 +1571,8 @@
           siteHeader.classList.remove("is-hidden");
         } else if (scrollingDown) {
           siteHeader.classList.add("is-hidden");
+        } else {
+          return;
         }
 
         lastScrollY = currentScrollY;
