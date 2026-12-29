@@ -404,9 +404,10 @@ main {
   .services details[open]::details-content {
     height: auto;
   }
-  #contact.in-view:not(:target) {
+  #contact.in-view {
     animation: iris 940ms var(--ease) backwards;
   }
+  #contact:target,
   #contact:focus-within {
     clip-path: none !important;
   }

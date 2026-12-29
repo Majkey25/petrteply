@@ -28,19 +28,19 @@ function sync() {
     }
   }
 }
-toggle.addEventListener('click', () => {
-  paused = !paused;
-  sync();
-  // Keep the preference across reloads and translations without browser storage.
+// Back and Forward between anchors should keep the last explicit motion setting.
+function keepPreference() {
+  if (paused === pausedInUrl()) return;
   const url = new URL(location.href);
   if (paused) url.searchParams.set('motion', 'off');
   else url.searchParams.delete('motion');
   history.replaceState(history.state, '', url);
-});
-window.addEventListener('popstate', () => {
-  if (paused === pausedInUrl()) return;
+}
+window.addEventListener('popstate', keepPreference);
+toggle.addEventListener('click', () => {
   paused = !paused;
   sync();
+  keepPreference();
 });
 reduce.addEventListener('change', sync);
 sync();
