@@ -392,6 +392,8 @@ details[open] summary svg:last-child {
   font-weight: 600;
 }
 .region {
+  /* The rotated SVG box extends beyond the circular map during entry. */
+  overflow: clip;
   grid-template-columns: 1.22fr 1fr;
   align-items: center;
   gap: 8%;
