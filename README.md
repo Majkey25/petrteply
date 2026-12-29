@@ -1,25 +1,27 @@
 # Petr Teplý
 
-[View the site](https://majkey25.github.io/petrteply/) · [Edit the page](index.html)
+Petr Teplý helps industrial suppliers manage key accounts, negotiate prices and coordinate projects across Europe.
 
-A single-page professional profile covering key account management, price negotiations, industry experience and regional coverage. The navigation links jump to sections on the same page.
+[English profile](https://majkey25.github.io/petrteply/) · [Český profil](https://majkey25.github.io/petrteply/cs/)
 
-## Editing the page
+## Local development
 
-Open `index.html` directly in a browser. The HTML, styles, inline icons and navigation script share the same file. Keep the section IDs stable when renaming headings so existing links still reach the right section.
+Use the Node.js version in [.nvmrc](.nvmrc). Run `npm ci` and `npm run dev`, then open the local address with the `/petrteply/` prefix.
 
-The [portrait](assets/profile.jfif) appears both as a background and in the profile. Check both crops after replacing it.
+- `npm run verify` checks Astro types, builds the static site and tests the generated files.
+- `npm run preview` serves the production build.
+- `npm run format` formats the source.
 
-## Mobile navigation
+## Editing the profile
 
-```mermaid
-flowchart TD
-    Width{"Viewport at most 920 px?"} -->|No| Show["Show header"]
-    Width -->|Yes| Top{"Near the top or scrolling up?"}
-    Top -->|Yes| Show
-    Top -->|No| Down{"Scrolled down over 6 px?"}
-    Down -->|Yes| Hide["Hide header"]
-    Down -->|No| Keep["Keep current visibility"]
-```
+Edit both translations and the shared contact details in [profile.ts](src/profile.ts). Keep the existing section IDs so links to specific sections continue to work. The navigation, service descriptions and contact links work without JavaScript.
 
-At a narrow width, follow the Contact link, scroll back up and widen the window past 920 px. The header should return and the section heading should remain readable. Check `syncMobileHeaderOffset` if a longer navigation label changes the header height.
+The [original portrait](public/portrait.jpg) supplies the profile metadata. The [hero cutout](src/assets/petr-teply.webp) is a black and white AI edit of that photo with the crop extended. Check the [sharing image](public/social.jpg) when changing the portrait or title.
+
+The build uses local DM Sans files from Fontsource, automotive marks from Simple Icons and Natural Earth geography via world-atlas. The marks identify previous project experience. The site does not load fonts, maps or analytics from third-party servers.
+
+## Publishing
+
+[GitHub Actions](.github/workflows/pages.yml) verifies pull requests. The workflow publishes only the contents of `dist/` to GitHub Pages from `main`. Set the Pages source to GitHub Actions and keep the repository path in [astro.config.mjs](astro.config.mjs).
+
+Each profile has its own canonical URL, reciprocal language links and structured data. The build also generates a [sitemap](https://majkey25.github.io/petrteply/sitemap.xml), a [plain text guide](https://majkey25.github.io/petrteply/llms.txt) and a [contact card](https://majkey25.github.io/petrteply/petr-teply.vcf).

@@ -1,0 +1,236 @@
+---
+import '@fontsource-variable/dm-sans';
+import '../styles/site.css';
+import Meta from '../components/Meta.astro';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import Globe from '../components/Globe.astro';
+import Portrait from '../components/Portrait.astro';
+import { siSkoda, siVolkswagen, siAudi, siSeat } from 'simple-icons';
+import { base, contact, tel, content, type Language } from '../profile';
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'cs' } }];
+}
+const lang = (Astro.params.lang || 'en') as Language;
+const t = content[lang];
+const dates = [
+  [2026, t.now],
+  [2015, 2026],
+  [2012, 2015],
+  [2007, 2012],
+];
+const icons = ['accounts', 'price', 'projects'] as const;
+---
+
+<!doctype html>
+<html lang={lang} id="top">
+  <head>
+    <Meta lang={lang} />
+  </head>
+  <body>
+    <Header lang={lang} />
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <svg
+          class="waves"
+          viewBox="0 0 1600 700"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {Array.from({ length: 32 }, (_, i) => (
+            <path
+              d={`M0 ${460 + i * 6} C610 ${860 - i * 8} 890 ${195 - i * 9} 1240 ${255 + i * 6} S1480 ${450 + i * 8} 1600 ${265 + i * 11}`}
+            />
+          ))}
+        </svg>
+        <div class="wrap hero-grid">
+          <div class="hero-text">
+            <p class="role">{t.role}</p>
+            <h1 id="name">
+              {contact.name}
+              <span aria-hidden="true">.</span>
+            </h1>
+            <p class="intro">{t.intro}</p>
+            <div class="actions">
+              <a class="button" href="#services">
+                {t.explore}
+                <Icon name="down" />
+              </a>
+              <a class="linkedin" href={contact.linkedin} target="_blank" rel="noreferrer">
+                <Icon name="linkedin" />
+                LinkedIn
+                <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+          <div class="art">
+            <Portrait location={contact.city + ', ' + t.country} />
+          </div>
+        </div>
+      </section>
+      <div class="wrap marques">
+        <p>{t.programmes}</p>
+        <ul>
+          {[siSkoda, siVolkswagen, siAudi, siSeat].map((brand) => (
+            <li>
+              <svg
+                role="img"
+                aria-label={brand.title}
+                viewBox={brand === siAudi ? '0 7 24 10' : '0 0 24 24'}
+                fill="currentColor"
+              >
+                <path d={brand.path} />
+              </svg>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <section id="about" class="wrap row about" aria-labelledby="about-title">
+        <div>
+          <h2 class="label" id="about-title">
+            {t.nav[0]}
+          </h2>
+          <div class="years">
+            <strong>
+              15<span>+</span>
+            </strong>
+            {t.years}
+          </div>
+        </div>
+        <div>
+          <p class="statement">{t.profile}</p>
+          <p class="text">{t.detail}</p>
+        </div>
+      </section>
+
+      <section class="wrap row services" id="services" aria-labelledby="services-title">
+        <h2 id="services-title">{t.nav[1]}</h2>
+        <div>
+          {t.services.map(([title, desc], i) => (
+            <details open={i === 0}>
+              <summary>
+                <Icon name={icons[i]} />
+                <h3>{title}</h3>
+                <Icon name="plus" />
+              </summary>
+              <p class="text">{desc}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section id="sectors" class="wrap row history" aria-labelledby="experience-title">
+        <h2 id="experience-title">{t.nav[2]}</h2>
+        <ol>
+          {t.jobs.map(([title, desc], i) => (
+            <li>
+              <div class="when">
+                <time>{dates[i][0]}</time>
+                <span> / </span>
+                {dates[i][1]}
+              </div>
+              <h3>{title}</h3>
+              <p class="company">{i === 0 ? t.independent : 'L&L Products'}</p>
+              <p class="text">{desc}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="region" class="wrap region" aria-labelledby="region-title">
+        <div>
+          <h2 id="region-title">{t.nav[3]}</h2>
+          <p class="statement">{t.region}</p>
+          <p class="text">{t.languages}</p>
+          <div class="clock" hidden>
+            <Icon name="pin" />
+            {contact.city}, {t.country}
+            <time></time>
+          </div>
+        </div>
+        <Globe />
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="wrap row">
+          <div>
+            <h2 id="contact-title">
+              {t.heading}
+              <span aria-hidden="true">.</span>
+            </h2>
+            <p class="text">{t.request}</p>
+            <a class="button" href={base + 'petr-teply.vcf'} download>
+              {t.save}
+              <Icon name="download" />
+            </a>
+          </div>
+          <address>
+            <div class="mail">
+              <a href={'mailto:' + contact.email}>{contact.email}</a>
+              <button
+                hidden
+                id="copy"
+                aria-label={t.copy}
+                title={t.copy}
+                data-copied={t.copied}
+                data-failed={t.failed}
+              >
+                <Icon name="copy" />
+                <Icon name="check" />
+              </button>
+              <span role="status"></span>
+            </div>
+            <a href={'tel:' + tel}>
+              {contact.phone}
+              <Icon name="arrow" />
+            </a>
+            <a href={contact.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+              <Icon name="arrow" />
+            </a>
+          </address>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <p>
+            <strong>{contact.name}</strong>
+            <br />
+            {contact.street}, {contact.zip} {contact.city}, {t.country}
+            <br />
+            {t.business} {contact.id}
+          </p>
+          <details>
+            <summary>
+              {t.privacy}
+              <Icon name="plus" />
+            </summary>
+            <p>
+              {t.notice}{' '}
+              <a
+                rel="noreferrer"
+                href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              >
+                {t.policy}
+              </a>
+              .
+            </p>
+            <p>
+              {t.personal} <a href={'mailto:' + contact.email}>{contact.email}</a>.
+            </p>
+          </details>
+          <a class="top" href="#top">
+            {t.back}
+            <Icon name="down" />
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script src="../scripts/interactions.ts"></script>
+  </body>
+</html>

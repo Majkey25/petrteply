@@ -1,0 +1,43 @@
+---
+const paths = {
+  arrow: 'M5 19 19 5M5 5h14v14',
+  down: 'M12 3v18m-7-7 7 7 7-7',
+  pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  copy: 'M9 9h12v12H9zM15 5V3H3v12h2',
+  download: 'M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5',
+  plus: 'M4 12h16M12 4v16',
+  check: 'm4 12 5 5L20 6',
+  accounts:
+    'M3 20v-1a6 6 0 0 1 12 0v1M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8Zm7 1a3.5 3.5 0 0 1 0 7m1 3c3 1 4 3 4 6',
+  price: 'M3 9h11M3 14h10M20 5a8 8 0 0 0-5-2C4 3 4 21 15 21a8 8 0 0 0 5-2',
+  projects:
+    'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM2.5 12h19M12 2.5c-5.8 5-5.8 14 0 19 5.8-5 5.8-14 0-19Z',
+};
+interface Props {
+  name: keyof typeof paths | 'linkedin';
+}
+const { name } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {name === 'linkedin' ? (
+    <path
+      fill="currentColor"
+      stroke="none"
+      fill-rule="evenodd"
+      d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm3.2 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM4.6 9v10.5h3.2V9Zm5.3 0v10.5h3.2v-5.2c0-1.7.5-2.7 2-2.7s1.8 1.1 1.8 2.7v5.2H20v-5.8c0-3.1-1-5-3.9-5-1.6 0-2.7.9-3.2 1.7V9Z"
+    />
+  ) : (
+    <path d={paths[name]} />
+  )}
+</svg>

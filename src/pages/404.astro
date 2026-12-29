@@ -1,0 +1,40 @@
+---
+import { route, base } from '../profile';
+import '@fontsource-variable/dm-sans';
+import '../styles/site.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Petr Teplý</title>
+    <link rel="icon" href={base + 'favicon.svg'} />
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="role">Petr Teplý</p>
+      <h1>
+        404<span>.</span>
+      </h1>
+      <p class="intro">
+        Page not found. <span lang="cs">Stránka nenalezena.</span>
+      </p>
+      <div class="actions">
+        <a class="button" href={route('en')}>
+          English profile
+        </a>
+        <a class="button dark" href={route('cs')} lang="cs">
+          Český profil
+        </a>
+      </div>
+    </main>
+  </body>
+</html>
+<style>
+  main {
+    padding-block: 20svh;
+  }
+</style>
