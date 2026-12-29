@@ -36,7 +36,9 @@ const icons = ['accounts', 'price', 'projects'] as const;
       <img src={base + 'favicon.svg'} alt="" width="192" height="132" />
     </div>
     <script is:inline>
-      if (
+      if (new URLSearchParams(location.search).get('motion') === 'off') {
+        document.documentElement.classList.add('still');
+      } else if (
         !location.hash &&
         !document.referrer.startsWith(location.origin + '/') &&
         matchMedia('(prefers-reduced-motion: no-preference)').matches

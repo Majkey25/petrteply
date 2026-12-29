@@ -51,6 +51,9 @@ for (const [lang, html] of Object.entries(pages)) {
   });
 
   test(lang + ' keeps the interactive controls and fallbacks in sync', () => {
+    // Astro combines component styles. A shared keyframe name silently replaces one animation.
+    assert.match(html, /@keyframes sculpture-turn\s*\{/);
+    assert.match(html, /@keyframes portrait-turn\s*\{/);
     assert.match(html, /<h1[^>]*aria-label="Petr Teplý"/);
     assert.ok(
       html.includes(

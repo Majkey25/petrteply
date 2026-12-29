@@ -84,7 +84,7 @@ main {
   color: var(--blue);
   border-radius: 100%;
 }
-.motion-switch circle {
+.motion-switch:is(:hover, :focus-visible) circle {
   transform-origin: 50% 50%;
   animation: orbit-ring 14s linear infinite;
 }
@@ -404,7 +404,7 @@ main {
   .services details[open]::details-content {
     height: auto;
   }
-  #contact.in-view {
+  #contact.in-view:not(:target) {
     animation: iris 940ms var(--ease) backwards;
   }
   #contact:focus-within {
@@ -529,6 +529,9 @@ main {
 }
 .still .hero .waves {
   display: block;
+}
+.still .history li:not(:last-child)::before {
+  background: var(--line);
 }
 .still .services details::details-content {
   transition: none;

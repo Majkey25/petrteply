@@ -34,7 +34,13 @@ export function heroMotion() {
   }
   sync();
   motion.addEventListener('change', sync);
-  window.addEventListener('resize', cancel);
+  let width = innerWidth;
+  window.addEventListener('resize', () => {
+    // Scrolling can collapse a mobile address bar without changing the layout.
+    if (width === innerWidth) return;
+    width = innerWidth;
+    cancel();
+  });
   hero.addEventListener('pointermove', (event) => {
     if (!moving() || !fine.matches || event.pointerType === 'touch') return;
     const px = event.clientX / innerWidth - 0.5;

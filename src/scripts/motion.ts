@@ -1,7 +1,9 @@
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('enhanced');
 const toggle = document.querySelector<HTMLButtonElement>('.motion-switch')!;
-let paused = false;
+const translation = document.querySelector<HTMLAnchorElement>('[data-translation]')!;
+const pausedInUrl = () => new URLSearchParams(location.search).get('motion') === 'off';
+let paused = pausedInUrl();
 export const moving = () => !paused && !reduce.matches;
 export const motion = new EventTarget();
 
@@ -9,6 +11,7 @@ function sync() {
   const resuming = document.documentElement.classList.contains('still') && moving();
   document.documentElement.classList.toggle('still', !moving());
   toggle.hidden = reduce.matches;
+  translation.search = paused ? '?motion=off' : '';
   const label = (paused ? toggle.dataset.play : toggle.dataset.pause)!;
   toggle.title = label;
   toggle.setAttribute('aria-label', label);
@@ -26,6 +29,16 @@ function sync() {
   }
 }
 toggle.addEventListener('click', () => {
+  paused = !paused;
+  sync();
+  // Keep the preference across reloads and translations without browser storage.
+  const url = new URL(location.href);
+  if (paused) url.searchParams.set('motion', 'off');
+  else url.searchParams.delete('motion');
+  history.replaceState(history.state, '', url);
+});
+window.addEventListener('popstate', () => {
+  if (paused === pausedInUrl()) return;
   paused = !paused;
   sync();
 });

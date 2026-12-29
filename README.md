@@ -24,7 +24,7 @@ The build uses local DM Sans files from Fontsource, automotive marks from Simple
 
 Select the name to send the letters around the portrait. Each service changes the wireframe shape. Move the two sliders together or press the supplier and customer buttons to complete the negotiation. The year links jump to individual roles. Drag the globe, select a city or use the arrow buttons to explore time zones.
 
-The pause button stops motion for the current page. The site respects the system setting for reduced motion. The controls remain usable with a keyboard. The build converts Natural Earth geography into a local point map for the interactive globe. The inline SVG remains available if the map cannot load.
+The pause button adds `?motion=off` to the URL so the preference survives a reload or language change without browser storage. The site respects the system setting for reduced motion. The controls remain usable with a keyboard. The build converts Natural Earth geography into a local point map for the interactive globe. The inline SVG remains available if the map cannot load.
 
 ## Publishing
 

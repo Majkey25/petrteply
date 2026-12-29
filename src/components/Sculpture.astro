@@ -41,11 +41,11 @@ const count = 23;
     border-radius: 12%;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .sculpture {
-      animation: turn 23s linear infinite;
+    :global(.enhanced) .sculpture {
+      animation: sculpture-turn 23s linear infinite;
     }
   }
-  @keyframes turn {
+  @keyframes sculpture-turn {
     to {
       transform: rotate(360deg);
     }
