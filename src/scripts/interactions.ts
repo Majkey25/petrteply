@@ -1,4 +1,8 @@
 import { contact } from '../profile';
+import { moving, motion } from './motion';
+import { heroMotion } from './hero';
+import { weave } from './silk';
+import { timeline } from './timeline';
 
 const clock = document.querySelector<HTMLElement>('.clock')!;
 const time = clock.querySelector('time')!;
@@ -43,35 +47,46 @@ if (navigator.clipboard?.writeText) {
   });
 }
 
-const motion = matchMedia(
-  '(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)',
-);
-const hero = document.querySelector<HTMLElement>('.hero')!;
-const tracks = hero.querySelectorAll<HTMLElement>('.orbits, .flight');
-const reset = () => tracks.forEach((track) => track.style.removeProperty('transform'));
-hero.addEventListener('pointermove', (event) => {
-  if (!motion.matches || event.pointerType === 'touch') return;
-  const angle = 12 * (event.clientX / innerWidth - 0.5);
-  tracks.forEach((track) => {
-    track.style.transform = `rotate(${angle}deg)`;
-  });
+heroMotion();
+document.querySelectorAll<HTMLCanvasElement>('.silk').forEach(weave);
+timeline();
+const sculpture = document.querySelector<HTMLElement>('.sculpture')!;
+document.querySelectorAll('.services summary').forEach((item, i) => {
+  const morph = () => {
+    sculpture.dataset.stage = String(i);
+  };
+  item.addEventListener('pointerenter', morph);
+  item.addEventListener('click', morph);
+  item.addEventListener('focus', morph);
 });
-hero.addEventListener('pointerleave', reset);
-motion.addEventListener('change', reset);
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { rootMargin: '0px 0px -10%' },
-  );
-  document
-    .querySelectorAll('.region, .history li, .years')
-    .forEach((item) => observer.observe(item));
+const counter = document.querySelector<HTMLElement>('.years b')!;
+let countFrame = 0;
+const finish = () => {
+  cancelAnimationFrame(countFrame);
+  counter.textContent = '15';
+};
+motion.addEventListener('change', finish);
+function count() {
+  const start = performance.now();
+  const tick = (now: number) => {
+    const t = Math.min(1, (now - start) / 1300);
+    counter.textContent = String(Math.round(15 * (1 - (1 - t) ** 3))).padStart(2, '0');
+    if (t < 1) countFrame = requestAnimationFrame(tick);
+  };
+  countFrame = requestAnimationFrame(tick);
 }
+const seen = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in-view');
+      if (entry.target.contains(counter) && moving()) count();
+      seen.unobserve(entry.target);
+    }
+  },
+  { rootMargin: '0px 0px -6%' },
+);
+document
+  .querySelectorAll('.about,.services,.history,.history li,.region,#contact')
+  .forEach((el) => seen.observe(el));

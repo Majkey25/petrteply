@@ -1,0 +1,60 @@
+---
+const count = 23;
+---
+
+<div class="sculpture" aria-hidden="true" data-stage="0">
+  {Array.from({ length: count }, (_, i) => (
+    <i style={`--t:${i / (count - 1)}`}></i>
+  ))}
+</div>
+<style>
+  .sculpture {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 68%;
+    max-width: 19rem;
+    aspect-ratio: 1;
+    margin: 2.4rem 0 0 5%;
+    perspective: 850px;
+    pointer-events: none;
+  }
+  i {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    border: 1.4px solid var(--blue);
+    border-radius: 50%;
+    transform: rotateZ(calc(180deg * var(--t))) rotateY(65deg) translateZ(var(--radius, 30px));
+    transition:
+      transform 850ms var(--ease),
+      border-radius 550ms var(--ease);
+    transition-delay: calc(120ms * var(--t));
+  }
+  [data-stage='1'] i {
+    transform: translateY(calc((0.5 - var(--t)) * 52%)) rotateX(68deg)
+      rotateZ(calc(100deg * var(--t)));
+    border-radius: 27%;
+  }
+  [data-stage='2'] i {
+    transform: rotateZ(calc(95deg * var(--t))) scale(calc(0.2 + 0.9 * var(--t)));
+    border-radius: 12%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sculpture {
+      animation: turn 23s linear infinite;
+    }
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (max-width: 760px) {
+    .sculpture {
+      --radius: 10px;
+      width: 5.25rem;
+      margin: 0 2% 0 auto;
+    }
+  }
+</style>

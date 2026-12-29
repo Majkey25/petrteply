@@ -20,6 +20,12 @@ The [original portrait](public/portrait.jpg) supplies the profile metadata. The 
 
 The build uses local DM Sans files from Fontsource, automotive marks from Simple Icons and Natural Earth geography via world-atlas. The marks identify previous project experience. The site does not load fonts, maps or analytics from third-party servers.
 
+## Motion and interaction
+
+Select the name to send the letters around the portrait. Each service changes the wireframe shape. Move the two sliders together or press the supplier and customer buttons to complete the negotiation. The year links jump to individual roles. Drag the globe, select a city or use the arrow buttons to explore time zones.
+
+The pause button stops motion for the current page. The site respects the system setting for reduced motion. The controls remain usable with a keyboard. The build converts Natural Earth geography into a local point map for the interactive globe. The inline SVG remains available if the map cannot load.
+
 ## Publishing
 
 [GitHub Actions](.github/workflows/pages.yml) verifies pull requests. The workflow publishes only the contents of `dist/` to GitHub Pages from `main`. Set the Pages source to GitHub Actions and keep the repository path in [astro.config.mjs](astro.config.mjs).

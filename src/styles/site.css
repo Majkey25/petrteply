@@ -338,7 +338,7 @@ details[open] summary svg:last-child {
   max-width: 29em;
 }
 /* Keep all dates and roles visible when JavaScript or motion is disabled. */
-.history h2 {
+.chronicle {
   position: sticky;
   top: calc(var(--header) + 2rem);
   align-self: start;
@@ -372,7 +372,7 @@ details[open] summary svg:last-child {
   color: #727c8a;
   box-shadow: 0 0 0 6px var(--paper);
 }
-.history li:first-child::after {
+.history li.current::after {
   background: var(--blue);
   color: var(--blue);
   box-shadow: 0 0 0 6px #214ff51c;
@@ -571,21 +571,11 @@ address > a svg,
     scroll-behavior: smooth;
   }
   .role,
-  h1,
   .intro,
   .actions {
     animation: appear 780ms var(--ease) backwards;
   }
-  h1 {
-    animation-delay: 60ms;
-  }
-  .intro {
-    animation-delay: 120ms;
-  }
-  .actions {
-    animation-delay: 180ms;
-  }
-  .years.in-view span {
+  .in-view .years span {
     animation: spin 860ms var(--ease);
   }
   .history .in-view::after {
@@ -787,7 +777,7 @@ address > a svg,
   .services p {
     margin: 0 0 1.4rem 0;
   }
-  .history h2 {
+  .chronicle {
     position: static;
   }
   .history ol {
@@ -843,7 +833,7 @@ address > a svg,
   :root {
     scroll-padding-top: 0;
   }
-  .history h2 {
+  .chronicle {
     position: static;
   }
 }

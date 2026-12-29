@@ -50,9 +50,26 @@ for (const [lang, html] of Object.entries(pages)) {
     assert.ok(html.includes(`property="og:image" content="${root}social.jpg"`));
   });
 
+  test(lang + ' keeps the interactive controls and fallbacks in sync', () => {
+    assert.match(html, /<h1[^>]*aria-label="Petr Teplý"/);
+    assert.ok(
+      html.includes(
+        'data-pause="' + (lang === 'cs' ? 'Pozastavit animace' : 'Pause animations') + '"',
+      ),
+    );
+    assert.equal(html.match(/type="range"/g)?.length, 2);
+    assert.ok(html.includes('data-solved="' + (lang === 'cs' ? 'Dohodnuto!' : 'Agreed!') + '"'));
+    const years = [...html.matchAll(/href="#year-(\d{4})"/g)].map((m) => m[1]);
+    assert.deepEqual(years, ['2026', '2015', '2012', '2007']);
+    for (const year of years) assert.ok(html.includes('id="year-' + year + '"'));
+    assert.match(html, /<svg class="globe"/);
+    assert.equal(html.match(/<button\b[^>]*aria-pressed=/g)?.length, 4);
+    assert.ok(html.includes('data-source="/petrteply/earth.bin"'));
+  });
+
   test(lang + ' loads all assets from the project directory', () => {
     const refs = [
-      ...html.matchAll(/\s(?:src|href)="([^"]+)"/g),
+      ...html.matchAll(/\s(?:src|href|data-source)="([^"]+)"/g),
       ...html.matchAll(/url\(["']?([^"')]+)["']?\)/g),
     ].map((match) => match[1]);
     for (const match of html.matchAll(/srcset="([^"]+)"/g)) {
@@ -71,6 +88,15 @@ for (const [lang, html] of Object.entries(pages)) {
     }
   });
 }
+
+test('the globe contains a plausible set of land points on the 240 by 120 grid', () => {
+  const land = readFileSync('dist/earth.bin');
+  assert.equal(land.length % 2, 0);
+  assert.ok(land.length > 8000 && land.length < 15000);
+  for (let i = 0; i < land.length; i += 2) {
+    assert.ok(land[i] < 240 && land[i + 1] < 120);
+  }
+});
 
 test('discovery files only point to the public site', () => {
   const sitemap = read('sitemap.xml');

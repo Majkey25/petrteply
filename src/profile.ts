@@ -17,6 +17,19 @@ export const sections = ['about', 'services', 'sectors', 'region', 'contact'] as
 
 export const content = {
   en: {
+    pause: 'Pause animations',
+    play: 'Play animations',
+    orbit: 'Petr Teplý. Send the letters into orbit',
+    balance: 'Find common ground',
+    challenge: 'Bring the two sides together to agree on a price.',
+    parties: ['Supplier', 'Customer'],
+    deal: 'Agreed',
+    replay: 'Play again',
+    globe: 'Drag to rotate the globe',
+    rotate: 'Rotate the globe',
+    compare: 'Compare local times',
+    cities: ['Hodonín', 'London', 'New York', 'Tokyo'],
+    jump: 'Jump to',
     title: 'Petr Teplý | Key account management and price negotiations',
     description:
       'Petr Teplý helps industrial suppliers manage key accounts, negotiate prices and coordinate projects across Europe. Based in Hodonín, Czechia.',
@@ -88,6 +101,19 @@ export const content = {
     back: 'Back to top',
   },
   cs: {
+    pause: 'Pozastavit animace',
+    play: 'Spustit animace',
+    orbit: 'Petr Teplý. Roztočit písmena kolem portrétu',
+    balance: 'Najděte společnou řeč',
+    challenge: 'Přibližte obě strany k sobě a dohodněte se na ceně.',
+    parties: ['Dodavatel', 'Zákazník'],
+    deal: 'Dohodnuto',
+    replay: 'Hrát znovu',
+    globe: 'Tažením otáčejte glóbem',
+    rotate: 'Otočit glóbus',
+    compare: 'Porovnat místní čas',
+    cities: ['Hodonín', 'Londýn', 'New York', 'Tokio'],
+    jump: 'Přejít na rok',
     title: 'Petr Teplý | Péče o klíčové zákazníky a vyjednávání cen',
     description:
       'Petr Teplý z Hodonína pomáhá průmyslovým dodavatelům pečovat o klíčové zákazníky, vyjednávat ceny a koordinovat projekty po celé Evropě.',
