@@ -46,7 +46,10 @@ const land = feature(atlas as unknown as Topology, 'land');
     }
     @supports (animation-timeline: view()) {
       svg {
-        animation: roll linear both;
+        /* Keep the timeline out of the minified animation shorthand. */
+        animation-name: roll;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: entry 0% cover 55%;
       }

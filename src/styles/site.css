@@ -596,7 +596,9 @@ address > a svg,
     .history li:not(:last-child)::before {
       background: var(--blue);
       transform-origin: top;
-      animation: progress linear both;
+      animation-name: progress;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: cover 45% cover 67%;
     }

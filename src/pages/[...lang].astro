@@ -31,7 +31,7 @@ const icons = ['accounts', 'price', 'projects'] as const;
   <body>
     <Header lang={lang} />
     <main id="main">
-      <section class="hero" aria-labelledby="name">
+      <section class="hero" aria-labelledby="hero-title">
         <svg
           class="waves"
           viewBox="0 0 1600 700"
@@ -48,7 +48,7 @@ const icons = ['accounts', 'price', 'projects'] as const;
         <div class="wrap hero-grid">
           <div class="hero-text">
             <p class="role">{t.role}</p>
-            <h1 id="name">
+            <h1 id="hero-title">
               {contact.name}
               <span aria-hidden="true">.</span>
             </h1>
@@ -122,8 +122,8 @@ const icons = ['accounts', 'price', 'projects'] as const;
         </div>
       </section>
 
-      <section id="sectors" class="wrap row history" aria-labelledby="experience-title">
-        <h2 id="experience-title">{t.nav[2]}</h2>
+      <section id="sectors" class="wrap row history" aria-labelledby="sectors-title">
+        <h2 id="sectors-title">{t.nav[2]}</h2>
         <ol>
           {t.jobs.map(([title, desc], i) => (
             <li>

@@ -14,6 +14,10 @@ for (const [lang, html] of Object.entries(pages)) {
     assert.equal(html.match(/<h1\b/g)?.length, 1);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(ids.length, new Set(ids).size);
+    for (const section of ['hero', 'about', 'services', 'sectors', 'region', 'contact']) {
+      assert.ok(ids.includes(section + '-title'), section);
+      assert.ok(html.includes('aria-labelledby="' + section + '-title"'), section);
+    }
     for (const id of ['top', 'about', 'services', 'sectors', 'region', 'contact']) {
       assert.ok(ids.includes(id), id);
       assert.ok(html.includes('href="#' + id + '"'), id);
@@ -85,6 +89,12 @@ test('the vCard uses CRLF and preserves Czech names', () => {
   assert.ok(card.startsWith('BEGIN:VCARD\r\nVERSION:3.0\r\nN:Teplý;Petr;;;\r\n'));
   assert.ok(card.includes('TEL;TYPE=WORK,VOICE:+420602696279\r\n'));
   assert.ok(card.endsWith('URL:' + root + '\r\nEND:VCARD\r\n'));
+});
+
+test('the production CSS keeps both scroll timelines out of the animation shorthand', () => {
+  const styles = [...pages.en.matchAll(/<style[^>]*>(.*?)<\/style>/gs)].map((m) => m[1]).join('\n');
+  assert.equal(styles.match(/[;{]\s*animation-timeline:\s*view\(\)/g)?.length, 2);
+  assert.doesNotMatch(styles, /animation:[^;}]*view\(\)/);
 });
 
 test('sharing image matches Open Graph dimensions', async () => {
