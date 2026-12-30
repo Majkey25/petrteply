@@ -1,6 +1,9 @@
 ---
 import '@fontsource-variable/dm-sans';
 import '../styles/site.css';
+import '../styles/motion.css';
+import Agreement from '../components/Agreement.astro';
+import Sculpture from '../components/Sculpture.astro';
 import Meta from '../components/Meta.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
@@ -29,9 +32,30 @@ const icons = ['accounts', 'price', 'projects'] as const;
     <Meta lang={lang} />
   </head>
   <body>
+    <div class="overture" aria-hidden="true">
+      <img src={base + 'favicon.svg'} alt="" width="192" height="132" />
+    </div>
+    <script is:inline>
+      if (new URLSearchParams(location.search).get('motion') === 'off') {
+        document.documentElement.classList.add('still');
+      } else if (
+        !location.hash &&
+        !document.referrer.startsWith(location.origin + '/') &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches
+      ) {
+        const intro = document.querySelector('.overture');
+        intro.classList.add('opening');
+        const skip = () => intro.remove();
+        for (const type of ['pointerdown', 'keydown', 'scroll']) {
+          window.addEventListener(type, skip, { once: true, passive: true });
+        }
+        setTimeout(skip, 1400);
+      }
+    </script>
     <Header lang={lang} />
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
+        <canvas aria-hidden="true" class="silk"></canvas>
         <svg
           class="waves"
           viewBox="0 0 1600 700"
@@ -48,9 +72,15 @@ const icons = ['accounts', 'price', 'projects'] as const;
         <div class="wrap hero-grid">
           <div class="hero-text">
             <p class="role">{t.role}</p>
-            <h1 id="hero-title">
-              {contact.name}
-              <span aria-hidden="true">.</span>
+            <h1 id="hero-title" aria-label={contact.name}>
+              <button class="kinetic" disabled data-label={t.orbit}>
+                {Array.from(contact.name).map((letter, i) => (
+                  <span style={`--i:${i}`}>{letter === ' ' ? '\u00a0' : letter}</span>
+                ))}
+                <span class="stop" aria-hidden="true">
+                  .
+                </span>
+              </button>
             </h1>
             <p class="intro">{t.intro}</p>
             <div class="actions">
@@ -94,8 +124,9 @@ const icons = ['accounts', 'price', 'projects'] as const;
             {t.nav[0]}
           </h2>
           <div class="years">
-            <strong>
-              15<span>+</span>
+            <strong aria-label="15+">
+              <b>15</b>
+              <span>+</span>
             </strong>
             {t.years}
           </div>
@@ -107,7 +138,10 @@ const icons = ['accounts', 'price', 'projects'] as const;
       </section>
 
       <section class="wrap row services" id="services" aria-labelledby="services-title">
-        <h2 id="services-title">{t.nav[1]}</h2>
+        <div>
+          <h2 id="services-title">{t.nav[1]}</h2>
+          <Sculpture />
+        </div>
         <div>
           {t.services.map(([title, desc], i) => (
             <details open={i === 0}>
@@ -122,11 +156,31 @@ const icons = ['accounts', 'price', 'projects'] as const;
         </div>
       </section>
 
+      <Agreement lang={lang} />
+
       <section id="sectors" class="wrap row history" aria-labelledby="sectors-title">
-        <h2 id="sectors-title">{t.nav[2]}</h2>
+        <div class="chronicle">
+          <h2 id="sectors-title">{t.nav[2]}</h2>
+          <div class="year-dial" aria-hidden="true">
+            {String(dates[0][0])
+              .split('')
+              .map((digit) => (
+                <span>
+                  <b>{digit}</b>
+                </span>
+              ))}
+          </div>
+          <div class="year-links">
+            {dates.map(([start]) => (
+              <a href={'#year-' + start} aria-label={t.jump + ' ' + start}>
+                {start}
+              </a>
+            ))}
+          </div>
+        </div>
         <ol>
           {t.jobs.map(([title, desc], i) => (
-            <li>
+            <li id={'year-' + dates[i][0]}>
               <div class="when">
                 <time>{dates[i][0]}</time>
                 <span> / </span>
@@ -151,10 +205,11 @@ const icons = ['accounts', 'price', 'projects'] as const;
             <time></time>
           </div>
         </div>
-        <Globe />
+        <Globe lang={lang} />
       </section>
 
       <section id="contact" aria-labelledby="contact-title">
+        <canvas class="silk" aria-hidden="true"></canvas>
         <div class="wrap row">
           <div>
             <h2 id="contact-title">

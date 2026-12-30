@@ -148,33 +148,40 @@ const { location } = Astro.props;
     .photo {
       animation: lift 900ms 70ms var(--ease) backwards;
     }
-    .beacon {
-      animation: travel 2200ms var(--ease) backwards;
+    :global(.enhanced) .beacon {
+      animation: travel 6s ease-in-out infinite alternate;
     }
-    .orbits svg,
-    .flight svg {
-      animation: turn 1250ms var(--ease) backwards;
+    :global(.enhanced) .orbits svg,
+    :global(.enhanced) .flight svg {
+      animation:
+        portrait-turn 1650ms var(--ease) backwards,
+        drift 10s 1650ms ease-in-out alternate infinite;
     }
     figcaption {
       animation: lift 700ms 270ms var(--ease) backwards;
     }
   }
-  @keyframes turn {
+  @keyframes portrait-turn {
     from {
       opacity: 0;
-      transform: rotate(22deg);
+      transform: rotate(148deg) scale(1.45);
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: rotate(18deg);
     }
   }
   @keyframes arrive {
     from {
       opacity: 0;
-      transform: scale(0.9);
+      transform: scale(1.55);
     }
   }
   @keyframes lift {
     from {
       opacity: 0;
-      transform: translateY(6%);
+      transform: translateY(21%);
     }
   }
   @keyframes travel {

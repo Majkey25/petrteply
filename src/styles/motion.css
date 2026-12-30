@@ -1,0 +1,547 @@
+/* Opening mark and site-wide control */
+main {
+  /* Keep the turning sculpture and sliding rows inside narrow viewports. */
+  overflow-x: clip;
+}
+.overture {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overture.opening {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 20;
+    color: white;
+    background: var(--blue);
+    pointer-events: none;
+    animation: open-disc 1120ms cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  }
+  .overture img {
+    width: min(30vw, 12rem);
+    height: auto;
+    filter: brightness(0) invert(1);
+    animation: launch-mark 850ms var(--ease) both;
+  }
+  .overture::before,
+  .overture::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 40vmin;
+    height: 40vmin;
+    border-radius: 100%;
+    border: 1px solid #fff9;
+    animation: radiate 1080ms var(--ease) both;
+  }
+  .overture::after {
+    animation-delay: 150ms;
+  }
+}
+@keyframes open-disc {
+  0%,
+  32% {
+    clip-path: circle(100% at 50% 50%);
+  }
+  100% {
+    clip-path: circle(0% at 75% 48%);
+  }
+}
+@keyframes launch-mark {
+  from {
+    transform: translateY(60%) rotate(-22deg) scale(1.7);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes radiate {
+  from {
+    transform: translate(-50%, -50%) scale(0.91);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+.identity,
+.motion-switch {
+  display: flex;
+  align-items: center;
+}
+.identity {
+  gap: 1rem;
+}
+.motion-switch {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  color: var(--blue);
+  border-radius: 100%;
+}
+.motion-switch:is(:hover, :focus-visible) circle {
+  transform-origin: 50% 50%;
+  animation: orbit-ring 14s linear infinite;
+}
+.motion-switch path:last-child,
+.still .motion-switch path:first-of-type {
+  display: none;
+}
+.still .motion-switch path:last-child {
+  display: block;
+}
+@keyframes orbit-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The blue point is also the launch control for the name. */
+.kinetic {
+  display: inline-block;
+  font: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  white-space: nowrap;
+  line-height: inherit;
+  text-align: left;
+  color: inherit;
+}
+.kinetic:disabled {
+  cursor: default;
+}
+.kinetic span {
+  position: relative;
+  display: inline-block;
+  transform-origin: center 85%;
+  color: var(--ink);
+  transition:
+    transform 420ms var(--ease),
+    color 200ms ease;
+}
+.kinetic .stop {
+  color: var(--blue);
+}
+.kinetic:not(:disabled) .stop::after {
+  position: absolute;
+  content: '';
+  height: 0.225em;
+  width: 0.225em;
+  border-radius: 50%;
+  border: 1px solid var(--blue);
+  left: 50%;
+  bottom: 0.125em;
+  translate: -39% 0;
+  animation: signal 2.4s ease infinite;
+}
+.kinetic.flying .stop::after {
+  display: none;
+}
+@keyframes signal {
+  0%,
+  22% {
+    opacity: 0;
+    transform: scale(0.91);
+  }
+  28% {
+    opacity: 0.7;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+.portrait {
+  transition: transform 500ms var(--ease);
+}
+.silk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent 28%, #0002 38%, #000 55%);
+}
+.hero:has(.painted) .waves {
+  display: none;
+}
+.years strong b {
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.year-dial {
+  display: none;
+}
+.year-links {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 1.55rem;
+}
+.year-links a {
+  border: 1px solid var(--line);
+  border-radius: 4rem;
+  padding: 0.6rem 0.87rem;
+  min-height: 44px;
+  display: grid;
+  place-content: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+.year-links [aria-current] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.history li {
+  scroll-margin-top: clamp(2rem, 14vh, 10rem);
+}
+.history li::after {
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+.history li.current h3 {
+  color: var(--blue);
+}
+.history h3 {
+  transition: color 250ms ease;
+}
+@media (min-width: 761px) and (min-height: 530px) {
+  .enhanced .year-dial {
+    display: flex;
+    font-size: min(11.9vw, 11rem);
+    line-height: 1;
+    font-weight: 570;
+    letter-spacing: -0.045em;
+    color: var(--blue);
+    margin: 2rem 0 0 -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .year-dial span {
+    position: relative;
+    overflow: clip;
+    display: block;
+    padding-right: 0.05em;
+    margin-right: -0.05em;
+  }
+  .year-dial :is(b, i) {
+    display: block;
+    font: inherit;
+  }
+  .year-dial i {
+    position: absolute;
+    inset: 0;
+  }
+}
+@media (max-width: 1050px) {
+  .year-links a {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 860px) {
+  .identity {
+    gap: 0.65rem;
+  }
+}
+@media (max-width: 760px) {
+  .services > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hero .silk {
+    height: 56%;
+    top: auto;
+    mask-image: linear-gradient(transparent, black 16%, black 90%, transparent);
+  }
+  .year-links {
+    margin-top: 1.2rem;
+  }
+}
+@media (max-width: 760px) and (min-height: 600px) {
+  .enhanced .chronicle {
+    position: sticky;
+    top: calc(var(--header) - 3.5rem);
+    z-index: 1;
+    padding-bottom: 0.8rem;
+    background: var(--paper);
+  }
+}
+@media (max-width: 415px) {
+  .identity {
+    gap: 0.18rem;
+  }
+  .motion-switch {
+    width: 34px;
+  }
+}
+@media (max-width: 365px) {
+  .identity {
+    gap: 0;
+  }
+  .motion-switch svg {
+    width: 26px;
+  }
+}
+#contact {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+#contact .silk {
+  opacity: 0.85;
+  mask-image: linear-gradient(transparent 15%, #0009 60%, #000);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kinetic:not(.flying) span.lifted {
+    transform: translateY(-0.22em) rotate(-8deg);
+    color: var(--blue);
+  }
+  .kinetic span:has(+ .lifted),
+  .kinetic span.lifted + span {
+    transform: translateY(-0.09em) rotate(5deg);
+  }
+  .marques li svg {
+    transition:
+      transform 450ms var(--ease),
+      color 200ms ease;
+  }
+  .marques li:hover svg {
+    transform: perspective(500px) rotateY(360deg) scale(1.22);
+    color: var(--blue);
+  }
+  .year-links a:hover {
+    background: var(--ink);
+    color: white;
+  }
+  .motion-switch:hover {
+    background: #e2e8ff;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 {
+    animation: none;
+  }
+  .kinetic:not(.launched) span {
+    animation: letter-in 980ms var(--ease) backwards;
+    animation-delay: calc(300ms + var(--i, 10) * 55ms);
+  }
+  .kinetic.flying span {
+    animation: none;
+    transition: none;
+  }
+  .hero .role {
+    animation-delay: 450ms;
+  }
+  .hero .intro {
+    animation-delay: 710ms;
+  }
+  .hero .actions {
+    animation-delay: 795ms;
+  }
+  .hero .photo,
+  .hero .disc {
+    animation-delay: 390ms;
+  }
+  .hero figcaption {
+    animation-delay: 860ms;
+  }
+  .marques li {
+    animation: mark-in 920ms var(--ease) backwards;
+    animation-delay: calc(900ms + var(--order, 0) * 90ms);
+  }
+  .marques li:nth-child(2) {
+    --order: 1;
+  }
+  .marques li:nth-child(3) {
+    --order: 2;
+  }
+  .marques li:nth-child(4) {
+    --order: 3;
+  }
+  .about.in-view .statement {
+    animation: ink-in 1350ms var(--ease) backwards;
+  }
+  .about.in-view .years {
+    animation: counter-in 1060ms var(--ease) backwards;
+  }
+  .services.in-view h2,
+  .history.in-view h2,
+  .region.in-view h2,
+  #contact.in-view h2 {
+    animation: heading-in 820ms var(--ease) backwards;
+  }
+  .services.in-view details,
+  .history li.in-view {
+    animation: row-in 960ms var(--ease) backwards;
+  }
+  .services.in-view details:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .services.in-view details:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .services details::details-content {
+    transition:
+      height 350ms var(--ease),
+      content-visibility 350ms allow-discrete;
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    height: 0;
+  }
+  .services details[open]::details-content {
+    height: auto;
+  }
+  #contact.in-view {
+    animation: iris 940ms var(--ease) backwards;
+  }
+  #contact:target,
+  #contact:focus-within {
+    clip-path: none !important;
+  }
+  #contact.in-view address > * {
+    animation: row-in 850ms 150ms var(--ease) backwards;
+  }
+  #contact.in-view address > *:nth-child(2) {
+    animation-delay: 240ms;
+  }
+  #contact.in-view address > *:nth-child(3) {
+    animation-delay: 330ms;
+  }
+  header.open nav {
+    animation: menu-in 260ms var(--ease) backwards;
+  }
+  @supports (animation-timeline: scroll()) {
+    header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation-name: read-page;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
+    .hero {
+      view-timeline-name: --hero;
+      view-timeline-inset: var(--header) 0;
+    }
+    .art {
+      animation-name: recede;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes read-page {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes recede {
+  to {
+    transform: translateY(17%) scale(0.78) rotate(-8deg);
+  }
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: perspective(600px) translate(35%, -105%) rotateX(95deg) rotateZ(-30deg);
+  }
+}
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: perspective(400px) rotateY(-100deg) translateX(30%);
+  }
+}
+@keyframes counter-in {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-80deg);
+  }
+}
+@keyframes ink-in {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    transform: translateY(0.45em);
+  }
+  to {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes row-in {
+  from {
+    opacity: 0.1;
+    transform: translateX(10%);
+  }
+}
+@keyframes heading-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.58em);
+  }
+  to {
+    clip-path: inset(-10%);
+  }
+}
+@keyframes iris {
+  from {
+    clip-path: circle(1% at 24% 50%);
+  }
+  to {
+    clip-path: circle(126% at 24% 50%);
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+}
+.still,
+.still *,
+.still *::before,
+.still *::after {
+  scroll-behavior: auto !important;
+  animation: none !important;
+  transition: none !important;
+}
+.still .silk,
+.still .overture {
+  display: none;
+}
+.still .hero .waves {
+  display: block;
+}
+.still .history li:not(:last-child)::before {
+  background: var(--line);
+}
+.still .services details::details-content {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .silk {
+    display: none;
+  }
+  .hero .waves {
+    display: block;
+  }
+}
